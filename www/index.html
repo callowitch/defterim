@@ -1254,6 +1254,8 @@ main.in{animation:mIn .28s ease-out}@keyframes mIn{from{opacity:0;transform:tran
 .rnote{margin:0;background:color-mix(in srgb,#F6CF7A 34%,var(--card));border-radius:18px;padding:12px 15px;font-size:14.5px}.rnote .btn{margin-top:9px;width:100%}.sheet details summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}.sheet details summary:after{content:"›";margin-left:auto;transform:rotate(90deg);font-size:21px}.sheet details p{margin:0 0 4px}
 .setl button:last-child:nth-child(odd){grid-column:1/-1}
 #setup[hidden]{display:none}#app.wait #v-export>*:not(#sback):not(:has(#restoreBox)){display:none}
+/* kaydırınca hiçbir şey içeriğin üstünde asılı kalmasın */
+#paper>header,.parts,.pg .parts,.topic-q,.pg .topic-q{position:static}
 #lock,#veil{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#FFF3EC,#FBDDE0);color:#4A2D36}#lock.dk,#veil.dk{background:linear-gradient(180deg,#2A1F2A,#171118);color:#FBE6EA}
 #lock{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px;padding:calc(18px + env(safe-area-inset-top,0px)) 24px calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;font-family:Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none;overflow:auto}
 .lk-top{display:flex;flex-direction:column;align-items:center;text-align:center}.lk-c{width:112px;height:132px}#lock h1{font:400 34px/1.1 'Instrument Serif',Georgia,serif;margin:4px 0 2px;color:inherit}.lk-s{margin:0;min-height:44px;font-size:16px;line-height:1.35;max-width:300px}
@@ -4395,7 +4397,7 @@ function renderTree(){const n=grown(),c=n?(n-1)%30+1:0,old=n?Math.floor((n-1)/30
 
 /* ---- v29: normal sayfa; defter yalnızca günlükte ---- */
 const set=()=>{paper.scrollTop=0;},relay=()=>{};
-function jump(){const t=$(S.view==='month'?'monthParts':'todayParts');if(!t)return;const y=t.getBoundingClientRect().top-paper.getBoundingClientRect().top;if(y<0||t.classList.contains('stuck'))paper.scrollTop=Math.max(0,t.parentElement.offsetTop+[...t.parentElement.children].slice(0,[...t.parentElement.children].indexOf(t)).reduce((a,c)=>a+(c.offsetHeight?c.offsetHeight+14:0),0)-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||0)-6);}
+function jump(){const t=$(S.view==='month'?'monthParts':'todayParts');if(!t)return;const y=t.getBoundingClientRect().top-paper.getBoundingClientRect().top;if(y<0)paper.scrollTop=Math.max(0,paper.scrollTop+y-8);}
 
 /* ---- sayfa çevirme ---- */
 let flip=null,pend=null;
