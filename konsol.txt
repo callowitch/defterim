@@ -1,0 +1,19 @@
+surum 15 versionCode=32 minSdk=26 targetSdk=37
+WebView Chrome/124 412x842 
+yazi tipleri Caveat700,Figtree400,Figtree400,Figtree500,Figtree600,Figtree600,Figtree700,Instrument Serif400,Instrument Serif400
+geri yukleme [true,"today"]
+izin penceresi [true,["granted",false,111]]
+telefondaki alarm sayisi 111
+tam saat izni {"izin":true,"istenen":"10:53","gelen":"10:53:00","ok":true}
+bildirime dokun [true,["today","true"]]
+ekran kilidi yokken {"bio":false,"device":false}
+telefona ekran kilidi ["Pin set to '1111'",{"bio":false,"device":true}]
+parmak izi tanit {"bio":true,"device":true}
+sifre koy ["acik",[1,1]]
+yeniden acinca kilitli {"a":"lock | Şifreni gir","b":"lock | Şifreni gir","yanlis":"lock | Şifre yanlış, tekrar dene","dogru":"acik"}
+kayitlar duruyor [true,"Tavşan"]
+parmak iziyle ac ["lock | Şifreni gir","acik"]
+arka plan ["lock | Şifreni gir","acik"]
+unuttum {"dogrulaninca":"lock | Şifreni gir","yeni":"lock | Şifre yanlış, tekrar dene","eski":"acik","yeniyle":"acik"}
+sifreyi kaldir lock | Şifreni gir
+bitti
