@@ -17,4 +17,6 @@ for d,c in(('values','#FFFAF6'),('values-night','#141015')):
     os.makedirs(A+'src/main/res/'+d,exist_ok=True); open(A+'src/main/res/'+d+'/zemin.xml','w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="zemin">'+c+'</color></resources>\n')
 t=A+'src/main/res/values/styles.xml'; x=open(t).read(); x=x.replace('<item name="android:background">@null</item>','<item name="android:background">@null</item>\n        <item name="android:windowBackground">@color/zemin</item>'); open(t,'w').write(x); print(x)
 g=A+'build.gradle'; s=open(g).read(); s=re.sub(r'versionCode \d+','versionCode '+code,s); s=re.sub(r'versionName "[^"]*"','versionName "'+name+'"',s); open(g,'w').write(s)
+s=open(g).read().replace('dependencies {','dependencies {\n    implementation "androidx.biometric:biometric:1.1.0"',1); open(g,'w').write(s)
+shutil.copytree('java',A+'src/main/java/com/callowitch/noktanokta',dirs_exist_ok=True)
 print(open(g).read()[600:1500])

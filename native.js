@@ -1,10 +1,10 @@
-import {Capacitor,SystemBars,SystemBarsStyle} from '@capacitor/core';
+import {Capacitor,registerPlugin,SystemBars,SystemBarsStyle} from '@capacitor/core';
 import {LocalNotifications as LN} from '@capacitor/local-notifications';
 import {Filesystem as FS,Directory} from '@capacitor/filesystem';
 import {Share} from '@capacitor/share';
 import {App} from '@capacitor/app';
 if(Capacitor.isNativePlatform()){
-  const CH='hatirlatma';let H=null,early=null;
+  const K=registerPlugin('Kilit');const CH='hatirlatma';let H=null,early=null;
   const ready=LN.createChannel({id:CH,name:'Hatırlatmalar',description:'Rutin, su, günlük ve uyku hatırlatmaları',importance:4,visibility:1,vibration:true}).catch(()=>{});
   LN.addListener('localNotificationActionPerformed',e=>{const g=e&&e.notification&&e.notification.extra&&e.notification.extra.go;if(!g)return;H?H.open(g):early=g;});
   App.addListener('backButton',()=>H?H.back():App.minimizeApp());
@@ -23,6 +23,9 @@ if(Capacitor.isNativePlatform()){
     async schedule(l,exact){await ready;for(let i=0;i<l.length;i+=40)await LN.schedule({notifications:l.slice(i,i+40).map(x=>({...base(x),isExactNotification:!!exact,schedule:{at:x.at,allowWhileIdle:true}}))});},
     async test(title,body){await ready;await LN.schedule({notifications:[{...base({id:7,title,body,go:'today'}),isExactNotification:await this.exact(),schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});},
     bars(dark){SystemBars.setStyle({style:dark?SystemBarsStyle.Dark:SystemBarsStyle.Light}).catch(()=>{});},
+    async cap(){try{return await K.durum();}catch(e){return {bio:false,device:false};}},
+    async auth(title,sub,device){try{return !!(await K.dogrula({title,sub,device})).ok;}catch(e){return false;}},
+    recents(hide){K.gizle({hide}).catch(()=>{});},
     leave(){App.minimizeApp();},
     on(h){H=h;if(early){const g=early;early=null;h.open(g);}},
     /* dosyayı önce Belgeler/Nokta Nokta klasörüne yazar, sonra paylaşma penceresini açar */
