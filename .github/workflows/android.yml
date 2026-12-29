@@ -28,7 +28,7 @@ jobs:
         timeout-minutes: 50
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          SM="$ANDROID_HOME/cmdline-tools/latest/bin"; BT="$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)"; export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          SM="$ANDROID_HOME/cmdline-tools/latest/bin"; BT="$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)"; export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           "$SM/sdkmanager" --install emulator platform-tools "system-images;android-35;google_apis;x86_64" >/dev/null
           echo no | "$SM/avdmanager" create avd -n t -k "system-images;android-35;google_apis;x86_64" -d pixel_6 --force
           (emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 3072 > /tmp/emu.txt 2>&1 &)
